@@ -1,6 +1,7 @@
 # ==============================================================
-# ResUNet++ ULTRA-OPTIMIZED - COMPLETE ERROR-FREE VERSION
-# Target: Val Dice >= 0.85+
+# ARCADE: coronary artery segmentation in X-ray angiography
+# Trains a ResUNet++-style network on the ARCADE dataset, then tests it.
+# Before running, set BASE_DIR and SAVE_DIR below to folders on your machine.
 # ==============================================================
 
 
@@ -570,7 +571,7 @@ def compute_all_metrics(logits, targets, threshold=0.5, eps=1e-7):
     iou = (TP + eps) / (TP + FP + FN + eps)
     precision = (TP + eps) / (TP + FP + eps)
     recall = (TP + eps) / (TP + FN + eps)
-    f1 = (2 * precision * recall + eps) / (precision + recall + eps)
+    f1 = (2 * precision * recall) / (precision + recall + eps)
     specificity = (TN + eps) / (TN + FP + eps)
     accuracy = (TP + TN + eps) / (TP + TN + FP + FN + eps)
    
@@ -764,7 +765,7 @@ class WarmupCosineScheduler:
 
 def main():
     print(f"\n{'='*70}")
-    print(f"{'ResUNet++ ULTRA-OPTIMIZED - Target 0.85+ Dice':^70}")
+    print(f"{'ResUNet++ for coronary artery segmentation':^70}")
     print(f"{'='*70}")
     print(f"Device: {DEVICE}")
     print(f"Image Size: {IMG_SIZE}")
@@ -813,7 +814,7 @@ def main():
     print("  7. 4-flip TTA")
     print("  8. Advanced postprocessing")
     print("  9. Warmup cosine scheduler")
-    print(" 10. Batch size 8")
+    print(f" 10. Batch size {BATCH_SIZE}")
     print(f"{'='*70}\n")
 
 
@@ -854,7 +855,8 @@ def main():
 
 
     if os.path.exists(BEST_MODEL_PATH):
-        ckpt = torch.load(BEST_MODEL_PATH, map_location=DEVICE)
+        # weights_only=False: PyTorch 2.6+ otherwise refuses to load this checkpoint
+        ckpt = torch.load(BEST_MODEL_PATH, map_location=DEVICE, weights_only=False)
         model.load_state_dict(ckpt["model_state"])
         print("✓ Loaded best model")
 

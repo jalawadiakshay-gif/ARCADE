@@ -1,0 +1,7 @@
+torch>=2.3
+numpy
+opencv-python-headless
+albumentations==1.4.24  # version 2 ignores the CoarseDropout sizes set in ARCADE.py
+scikit-image
+matplotlib
+tqdm

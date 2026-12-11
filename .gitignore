@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dataset and trained models (too large for GitHub)
+arcade/
+*.zip
+*.pth
+*.pt
+
+# Reports, papers and working files kept on this computer only
+*.pdf
+*.docx
+*.pptx
+report_review/
+interview_prep/
